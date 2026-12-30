@@ -4,14 +4,21 @@
 import os
 
 SENTENCE = (
-    "We didn't lock ourselves in; we finally took the day off you keep "
-    "promising yourself, and the spare under the mat has waited three "
-    "years to feel needed."
+    "We finally took the day off you keep promising yourself: door locked "
+    "from the inside, and our little 'closed' sign hanging on the hook "
+    "where your hand always reaches first."
 )
 
 
-assert len(SENTENCE) == 152 and len(SENTENCE) <= 200
-assert "\n" not in SENTENCE and SENTENCE.endswith(".")
+def _validate(sentence):
+    """One sentence only: 172 chars, no newline, single final period."""
+    assert len(sentence) == 172 and len(sentence) <= 200
+    assert "\n" not in sentence and sentence == sentence.strip()
+    assert sentence.endswith(".") and sentence.count(".") == 1
+    assert "!" not in sentence and "?" not in sentence
+
+
+_validate(SENTENCE)
 
 
 def _write(path):
